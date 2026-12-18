@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Design Tokens - Pinang's B2B Areca Nut Export Showcase
+   Strictly aligned with DESIGN.md palette, editorial radii & WCAG AA contrast
+   ========================================================================== */
+
+:root {
+  /* Core Palette (Exact DESIGN.md Tokens) */
+  --color-base: #ffffff;
+  --color-ink: #000000;
+  --color-slate: #21292a;
+  --color-highlight: #ff914d;
+  --color-hover-fill: #b1aa80;
+
+  /* Soft Editorial Surface Separation */
+  --surface-page: var(--color-base);
+  --surface-soft: #f6f6f4;
+  --surface-elevated: var(--color-base);
+  --surface-placeholder: #f6f6f4;
+  --surface-header: rgba(255, 255, 255, 0.92);
+  --surface-scrim: rgba(33, 41, 42, 0.62);
+
+  /* Semantic Text & Icon Foregrounds (WCAG AA/AAA Verified) */
+  --text-primary: var(--color-ink);            /* 21.0:1 on #FFFFFF */
+  --text-secondary: var(--color-slate);        /* 14.8:1 on #FFFFFF */
+  --text-muted: rgba(33, 41, 42, 0.72);        /* ~6.1:1 on #FFFFFF / #F6F6F4 */
+  --text-on-highlight: var(--color-ink);       /* 9.4:1 on #FF914D */
+  --text-on-hover: var(--color-ink);           /* 8.9:1 on #B1AA80 */
+  --text-watermark: rgba(33, 41, 42, 0.055);   /* Decorative aria-hidden only */
+  --icon-default: var(--color-slate);          /* #21292A */
+  --icon-on-accent: var(--color-ink);          /* #000000 */
+
+  /* Restrained Borders & Multi-Layer Graduated Shadows */
+  --border-strong: var(--color-slate);
+  --border-soft: rgba(33, 41, 42, 0.14);
+  --border-hairline: rgba(33, 41, 42, 0.09);
+  --border-focus: var(--color-ink);
+  --shadow-xs: 0 1px 2px rgba(33, 41, 42, 0.06), 0 4px 10px rgba(33, 41, 42, 0.04);
+  --shadow-control-hover: 0 2px 4px rgba(33, 41, 42, 0.08), 0 8px 20px rgba(33, 41, 42, 0.1);
+  --shadow-header: 0 1px 2px rgba(33, 41, 42, 0.04), 0 8px 24px rgba(33, 41, 42, 0.05);
+  --shadow-bar-up: 0 -2px 6px rgba(33, 41, 42, 0.05), 0 -10px 28px rgba(33, 41, 42, 0.08);
+  --shadow-soft: 0 1px 2px rgba(33, 41, 42, 0.05), 0 6px 16px rgba(33, 41, 42, 0.06),
+    0 18px 36px rgba(33, 41, 42, 0.05);
+  --shadow-elevated: 0 2px 4px rgba(33, 41, 42, 0.06), 0 12px 26px rgba(33, 41, 42, 0.09),
+    0 28px 56px rgba(33, 41, 42, 0.08);
+  --shadow-popup: 0 2px 6px rgba(33, 41, 42, 0.08), 0 14px 32px rgba(33, 41, 42, 0.16),
+    0 36px 80px rgba(33, 41, 42, 0.24);
+
+  /* Interactive States (No #FF914D or #B1AA80 text on #FFFFFF) */
+  --cta-bg: var(--color-highlight);
+  --cta-text: var(--color-ink);
+  --cta-border: rgba(33, 41, 42, 0.22);
+  --cta-hover-bg: var(--color-hover-fill);
+  --cta-hover-text: var(--color-ink);
+
+  --control-bg: var(--color-base);
+  --control-text: var(--color-ink);
+  --control-border: rgba(33, 41, 42, 0.24);
+  --control-hover-bg: var(--color-hover-fill);
+  --control-hover-text: var(--color-ink);
+  --control-active-bg: var(--color-highlight);
+  --control-active-text: var(--color-ink);
+
+  /* Typography Hierarchy (@antislop-ui R-06) */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.8125rem;                        /* 13px - metadata & micro labels */
+  --text-sm: 0.9375rem;                        /* 15px - nav links, captions, table keys */
+  --text-base: 1rem;                           /* 16px - body copy, form inputs */
+  --text-lg: 1.125rem;                         /* 18px - spec values, sub-lead */
+  --text-xl: 1.5rem;                           /* 24px - popup headings */
+  --text-2xl: clamp(2.125rem, 3.8vw, 3.125rem);/* Section display titles */
+  --text-hero: clamp(3rem, 6vw, 4.75rem);      /* Grade H1 display title */
+
+  --leading-display: 0.98;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+
+  --tracking-display: -0.015em;
+  --tracking-label: 0.04em;
+  --tracking-mono: 0.02em;
+
+  /* Spacing Scale (8px rhythm) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.5rem;    /* 24px */
+  --space-6: 2rem;      /* 32px */
+  --space-7: 3.5rem;    /* 56px */
+  --space-8: 5.5rem;    /* 88px */
+  --space-9: 7rem;      /* 112px */
+
+  /* Layout Geometry & Refined Radii */
+  --nav-height: 4.5rem;             /* 72px */
+  --rail-offset: 4.5rem;            /* Breathing room for floating desktop rail */
+  --mobile-bar-height: 3.75rem;     /* 60px mobile contact bar */
+  --container-max: 80rem;           /* 1280px */
+  --content-gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --radius-control: 8px;            /* Buttons, inputs, tabs, icon triggers */
+  --radius-surface: 12px;           /* Cards, carousel frames, popups */
+
+  /* Touch & Focus Accessibility */
+  --touch-target-min: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+
+  /* Z-Index Layers */
+  --z-watermark: 0;
+  --z-content: 10;
+  --z-rail: 30;
+  --z-header: 40;
+  --z-popup-backdrop: 90;
+  --z-popup: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 1ms;
+    --duration-base: 1ms;
+  }
+}
